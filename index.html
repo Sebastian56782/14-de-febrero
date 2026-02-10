@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6; /* Fondo rosita suave */
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden; /* Para que el botón no se salga de la pantalla */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        /* --- AQUÍ ESTÁ LA ANIMACIÓN DEL CORAZÓN --- */
+        .heart {
+            font-size: 80px;
+            color: #ff4081;
+            animation: latido 1s infinite alternate; /* Llama a la animación 'latido' */
+            cursor: default;
+        }
+
+        /* Definimos cómo se mueve el corazón */
+        @keyframes latido {
+            from {
+                transform: scale(1);
+            }
+            to {
+                transform: scale(1.2); /* Se agranda un 20% */
+            }
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+
+        #btnYes {
+            background-color: #4CAF50; /* Verde */
+            color: white;
+        }
+
+        #btnNo {
+            background-color: #f44336; /* Rojo */
+            color: white;
+            position: absolute; /* Importante para poder moverlo libremente */
+        }
+
+        /* Mensaje final oculto */
+        #mensajeFinal {
+            display: none;
+            color: #d32f2f;
+            font-size: 24px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart">❤️</div>
+        <h1>¿Quieres ser mi San Valentín?</h1>
+        
+        <div class="buttons">
+            <button id="btnYes" onclick="aceptar()">¡Sí, claro!</button>
+            <button id="btnNo" onmouseover="moverBoton()" onclick="moverBoton()">No</button>
+        </div>
+
+        <div id="mensajeFinal">
+            ¡Sabía que dirías que sí! 🥰 <br> Te quiero.
+        </div>
+    </div>
+
+    <script>
+        function moverBoton() {
+            // Seleccionamos el botón y el ancho/alto de la ventana
+            const btnNo = document.getElementById('btnNo');
+            const anchoVentana = window.innerWidth;
+            const altoVentana = window.innerHeight;
+
+            // Calculamos una posición aleatoria nueva
+            // Restamos 150px para asegurar que no se salga de la pantalla
+            const nuevoX = Math.random() * (anchoVentana - 150);
+            const nuevoY = Math.random() * (altoVentana - 150);
+
+            // Aplicamos las nuevas coordenadas
+            btnNo.style.left = nuevoX + 'px';
+            btnNo.style.top = nuevoY + 'px';
+        }
+
+        function aceptar() {
+            // Ocultamos el título y los botones
+            document.querySelector('h1').style.display = 'none';
+            document.querySelector('.buttons').style.display = 'none';
+            
+            // Mostramos el mensaje final y cambiamos el corazón
+            document.getElementById('mensajeFinal').style.display = 'block';
+            
+            // Efecto extra: lluvia de corazones (opcional)
+            crearLluvia();
+        }
+
+        function crearLluvia() {
+            // Un pequeño bucle para crear corazones cayendo
+            for(let i=0; i<50; i++) {
+                let heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'absolute';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '-10vh';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                heart.style.animation = `caida ${Math.random() * 2 + 3}s linear`;
+                document.body.appendChild(heart);
+            }
+            
+            // Añadimos el estilo de la caída dinámicamente
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes caida {
+                    to { transform: translateY(110vh); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>
